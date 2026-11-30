@@ -27,6 +27,8 @@ public class Order {
     @Column(length = 30)
     private String paymentMethod;
 
+    private BigDecimal shipping;
+
     @ManyToOne
     @JoinColumn(name = "user_id", referencedColumnName = "id")
     private User user;
@@ -40,11 +42,9 @@ public class Order {
 
     @Transient
     public BigDecimal getTotal() {
-        if (orderItems == null) {
-            return BigDecimal.ZERO;
-        }
-        return orderItems.stream()
+        BigDecimal items = orderItems == null ? BigDecimal.ZERO : orderItems.stream()
                 .map(item -> item.getPrice().multiply(BigDecimal.valueOf(item.getQuantity())))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
+        return shipping == null ? items : items.add(shipping);
     }
 }

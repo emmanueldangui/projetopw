@@ -70,6 +70,7 @@ public class WebSecurity {
 
                 .requestMatchers("/products/**").permitAll()
                 .requestMatchers("/categories/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/shipping/**").permitAll()
                 //as demais rotas da aplicação só podem ser acessadas se o usuário estiver autenticado
                 .anyRequest().authenticated()
         );

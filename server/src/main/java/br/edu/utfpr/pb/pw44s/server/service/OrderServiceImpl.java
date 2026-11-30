@@ -4,8 +4,6 @@ import br.edu.utfpr.pb.pw44s.server.model.*;
 import br.edu.utfpr.pb.pw44s.server.repository.AddressRepository;
 import br.edu.utfpr.pb.pw44s.server.repository.OrderRepository;
 import br.edu.utfpr.pb.pw44s.server.repository.ProductRepository;
-import br.edu.utfpr.pb.pw44s.server.service.AuthService;
-import br.edu.utfpr.pb.pw44s.server.service.IOrderService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,24 +19,25 @@ public class OrderServiceImpl implements IOrderService {
     private final AddressRepository addressRepository;
     private final ProductRepository productRepository;
     private final AuthService authService;
+    private final IShippingService shippingService;
 
     public OrderServiceImpl(OrderRepository orderRepository,
                             AddressRepository addressRepository,
                             ProductRepository productRepository,
-                            AuthService authService) {
+                            AuthService authService,
+                            IShippingService shippingService) {
         this.orderRepository = orderRepository;
         this.addressRepository = addressRepository;
         this.productRepository = productRepository;
         this.authService = authService;
+        this.shippingService = shippingService;
     }
 
     @Override
     @Transactional
     public Order save(Order order) {
-        // 1. Dono do pedido = usuário do token
         User user = authService.getAuthenticatedUser();
 
-        // 2. O endereço precisa existir e ser do usuário logado
         Address address = addressRepository
                 .findByIdAndUserId(order.getAddress().getId(), user.getId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST,
@@ -47,8 +46,8 @@ public class OrderServiceImpl implements IOrderService {
         order.setUser(user);
         order.setAddress(address);
         order.setDateTime(LocalDateTime.now());
+        order.setShipping(shippingService.calculateByState(address.getState()));
 
-        // 3. Para cada item: busca o produto no banco e usa o preço do banco
         for (OrderItems item : order.getOrderItems()) {
             Long productId = item.getProduct().getId();
             Product product = productRepository.findById(productId)
@@ -59,7 +58,6 @@ public class OrderServiceImpl implements IOrderService {
             item.setOrder(order);
         }
 
-        // 4. Salva o pedido e, pelo cascade, os itens juntos
         return orderRepository.save(order);
     }
 

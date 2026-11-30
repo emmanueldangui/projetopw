@@ -13,6 +13,7 @@ public interface OrderMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "dateTime", ignore = true)
     @Mapping(target = "user", ignore = true)
+    @Mapping(target = "shipping", ignore = true)
     @Mapping(target = "address.id", source = "addressId")
     Order toEntity(OrderDTO dto);
 

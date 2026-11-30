@@ -22,10 +22,10 @@ INSERT INTO tb_address (street, number, complement, neighborhood, city, state, z
 INSERT INTO tb_address (street, number, complement, neighborhood, city, state, zip_code, user_id) VALUES ('Rua Guarani', '300', 'Apartamento 202', 'Centro', 'Pato Branco', 'PR', '85501-020', 2);
 INSERT INTO tb_address (street, number, complement, neighborhood, city, state, zip_code, user_id) VALUES ('Rua Paraná', '85', 'Casa', 'Centro', 'Pato Branco', 'PR', '85501-030', 3);
 
-INSERT INTO tb_order (date_time, payment_method, user_id, address_id) VALUES ('2026-10-01T14:30:00', 'PIX', 1, 1);
-INSERT INTO tb_order (date_time, payment_method, user_id, address_id) VALUES ('2026-10-03T18:45:00', 'CARTAO_CREDITO', 1, 2);
-INSERT INTO tb_order (date_time, payment_method, user_id, address_id) VALUES ('2026-10-04T10:15:00', 'BOLETO', 2, 3);
-INSERT INTO tb_order (date_time, payment_method, user_id, address_id) VALUES ('2026-10-05T16:20:00', 'PIX', 3, 4);
+INSERT INTO tb_order (date_time, payment_method, shipping, user_id, address_id) VALUES ('2026-10-01T14:30:00', 'PIX', 15.00, 1, 1);
+INSERT INTO tb_order (date_time, payment_method, shipping, user_id, address_id) VALUES ('2026-10-03T18:45:00', 'CARTAO_CREDITO', 15.00, 1, 2);
+INSERT INTO tb_order (date_time, payment_method, shipping, user_id, address_id) VALUES ('2026-10-04T10:15:00', 'BOLETO', 15.00, 2, 3);
+INSERT INTO tb_order (date_time, payment_method, shipping, user_id, address_id) VALUES ('2026-10-05T16:20:00', 'PIX', 15.00, 3, 4);
 
 INSERT INTO tb_order_itens (quantity, price, product_id, order_id) VALUES (1, 2899.90, 1, 1);
 INSERT INTO tb_order_itens (quantity, price, product_id, order_id) VALUES (1, 149.90, 3, 1);

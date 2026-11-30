@@ -30,6 +30,8 @@ public class OrderDTO {
 
     private AddressDTO deliveryAddress;
 
+    private BigDecimal shipping;
+
     @NotEmpty
     @Valid
     private List<OrderItensDTO> orderItems;
